@@ -415,6 +415,7 @@ rec {
         {workspace="special:discord"; on_created_empty=vencordize;}
         {workspace="special:magic"; on_created_empty=terminal;}
         {workspace="special:tunes"; on_created_empty=ciderize;}
+        {workspace="special:notes"; on_created_empty="obsidian";}
         {workspace="name:moonlight"; on_created_empty=moonlightize;}
         {workspace="n[e:discord] w[tv1]"; gaps_out=0; gaps_in=0;}
         {workspace="n[e:discord] f[1]"; gaps_out=0; gaps_in=0;}
