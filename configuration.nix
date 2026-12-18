@@ -85,7 +85,7 @@
   ];
 
   # Set your time zone.
-  time.timeZone = "America/New_York";
+  time.timeZone = "America/Los_Angeles";
   # services.automatic-timezoned.enable = true;
 
   # Select internationalisation properties.
@@ -164,6 +164,8 @@
     thunar-archive-plugin
     thunar-volman
   ];
+  
+  programs.appimage.enable = true;
 
   programs.firefox.enable = true;
   services.mullvad-vpn.enable = true;

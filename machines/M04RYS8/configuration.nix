@@ -18,7 +18,10 @@
   
   boot.binfmt.emulatedSystems = [ "aarch64-linux" "x86_64-windows" ];
 
-  services.openssh.authorizedKeysFiles = [ "/home/rickyrnt/nixos/secrets/aola-morris.pub" ];
+  services.openssh.authorizedKeysFiles = [ 
+    "/home/rickyrnt/nixos/secrets/aola-morris.pub" 
+    "/home/rickyrnt/nixos/secrets/jegra-morris.pub" 
+  ];
   
   services.onedrive.enable = false;
   
