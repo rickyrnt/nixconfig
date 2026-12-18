@@ -271,6 +271,7 @@
   nixpkgs.config.permittedInsecurePackages = [
     "electron-39.8.10"
     "pnpm-10.34.0"
+    "cloud-hypervisor-53.1"
   ];
 
   services.openssh = {
