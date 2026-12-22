@@ -6,8 +6,16 @@
   lib, 
   wallpaper-photo,
   monitor-name,
+  pyproject-nix,
   ... 
 }:
+let
+  python = pkgs.python3;
+  litproj = pyproject-nix.lib.project.loadPyproject { projectRoot = ./dotfiles/lights; };
+  lit = let
+    attrs = litproj.renderers.buildPythonPackage { inherit python; };    
+  in python.pkgs.buildPythonPackage attrs;
+in
 rec {
   imports = [
     inputs.mechabar.mechabar
@@ -22,6 +30,7 @@ rec {
     # hyprsysteminfo # unstable
     hyprlang
     brightnessctl
+    lit
   ];
   
   gtk = {
@@ -194,8 +203,8 @@ rec {
       }
       {
         timeout = 600; # 10min
-        on-timeout = "hyprctl dispatch dpms off"; # screen off when timeout has passed
-        on-resume = "hyprctl dispatch dpms on"; # screen on when activity is detected after timeout has fired.
+        on-timeout = "hyprctl dispatch hl.dsp.dpms\\\({action='off'}\\\)"; # screen off when timeout has passed
+        on-resume = "hyprctl dispatch hl.dsp.dpms\\\({action='on'}\\\)"; # screen on when activity is detected after timeout has fired.
       }
       # {
       #   timeout = 1800; # 30min
@@ -343,6 +352,8 @@ rec {
         (simpleBind "SUPER + P" "$HOME/.config/waybar/scripts/switchmonitor.sh")
         (simpleBind "SUPER + L" "hyprlock")
 
+        (dspBind "SUPER + y" (dspCallArgs "submap" "'lit'"))
+
         (dspBind "ALT + left" (focus "{direction='l'}"))
         (dspBind "ALT + right" (focus "{direction='r'}"))
         (dspBind "ALT + up" (focus "{direction='u'}"))
@@ -488,6 +499,28 @@ rec {
         {leaf = "zoomFactor"; enabled = false;}
         {leaf = "monitorAdded"; enabled = false;}
       ];
+    };
+    submaps = {
+      lit.settings = {
+        bind = [
+          (dspBind "SUPER + e" (lu ''function()
+            hl.dispatch(hl.dsp.submap('reset'))
+            hl.dispatch(hl.dsp.exec_cmd("${lit}/bin/lit e"))
+            end''))
+          (dspBind "SUPER + s" (lu ''function()
+            hl.dispatch(hl.dsp.submap('reset'))
+            hl.dispatch(hl.dsp.exec_cmd("${lit}/bin/lit s"))
+            end''))
+          (dspBind "SUPER + y" (lu ''function()
+            hl.dispatch(hl.dsp.submap('reset'))
+            hl.dispatch(hl.dsp.exec_cmd("${lit}/bin/lit y"))
+            end''))
+          (dspBind "SUPER + n" (lu ''function()
+            hl.dispatch(hl.dsp.submap('reset'))
+            hl.dispatch(hl.dsp.exec_cmd("${lit}/bin/lit n"))
+            end''))
+        ];
+      };
     };
   };
 
