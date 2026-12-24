@@ -48,6 +48,21 @@
     # openFirewall = true;
   };
   systemd.user.services.sunshine.environment.CUDA_VISIBLE_DEVICES = "0";
+  
+  systemd.user.timers."wakelights" = {
+    wantedBy = lib.mkForce [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 10:10:00";
+    };
+  };
+  systemd.user.services."wakelights" = {
+    script = ''
+      lit w
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     virtio-win
