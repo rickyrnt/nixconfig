@@ -65,7 +65,7 @@ rec {
     musescore
     handbrake
     audacity
-    mathematica
+    # mathematica
     
     cmatrix
     terminal-toys
