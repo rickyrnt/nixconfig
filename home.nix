@@ -49,7 +49,7 @@ rec {
     git
     texliveBasic
     libgcc
-    libreoffice-qt6-fresh
+    libreoffice-qt-stable
     
     openfortivpn
     startVpn
@@ -481,8 +481,10 @@ rec {
 
   programs.rofi = {
     enable = true;
-    location = "top";
-    terminal = "${pkgs.kitty}/bin/kitty";
+    settings = {
+      location = "top";
+      terminal = "${pkgs.kitty}/bin/kitty";
+    };
     theme = "purple";
   };
 

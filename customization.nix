@@ -33,7 +33,7 @@ rec {
     style = "adwaita-dark";
   };
 
-  environment.systemPackages = with pkgs.libsForQt5.qt5; [
+  environment.systemPackages = with pkgs.qt5; [
     qtquickcontrols2
     qtgraphicaleffects
   ];
