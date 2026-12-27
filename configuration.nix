@@ -226,7 +226,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable = true;
   };
 
   # Allow unfree packages
@@ -237,7 +237,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     tmux
-    lxappearance-gtk2
+    lxappearance
     killall
     powertop
     btop
