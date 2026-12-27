@@ -27,7 +27,7 @@
           inherit (finalAttrs) pname version src;
           pnpm = final.pnpm_10;
           fetcherVersion = 3;
-          hash = "sha256-+W+itQv+BsB24B+wxKGAXfUikeJxqkDyVSZCXTsE8Ro=";
+          hash = "";
         };
       });
       vscode = prev.vscode.overrideAttrs (finalAttrs: prevAttrs: {
