@@ -16,18 +16,18 @@
   nixpkgs.overlays = [
     (final: prev: {
       equicord = prev.equicord.overrideAttrs (finalAttrs: prevAttrs: {
-        version = "2026-11-08";
+        version = "2026-12-15";
         src = final.fetchFromGitHub {
           owner = "Equicord";
           repo = "Equicord";
           tag = finalAttrs.version;
-          hash = "sha256-R31S8NVVYECxKBTGyyHUuf9Drc4q8pQALxKElwJxU1k=";
+          hash = "";
         };
         pnpmDeps = final.fetchPnpmDeps {
           inherit (finalAttrs) pname version src;
           pnpm = final.pnpm_10;
           fetcherVersion = 3;
-          hash = "sha256-+W+itQv+BsB24B+wxKGAXfUikeJxqkDyVSZCXTsE8Ro=";
+          hash = "";
         };
       });
       vscode = prev.vscode.overrideAttrs (finalAttrs: prevAttrs: {
