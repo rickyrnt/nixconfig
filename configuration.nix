@@ -21,12 +21,12 @@
           owner = "Equicord";
           repo = "Equicord";
           tag = finalAttrs.version;
-          hash = "";
+          hash = "sha256-dBSvk46GObPtsRsseoXfJOEOr6PFDPdy7Rs2tRpb7Pw=";
         };
         pnpmDeps = final.fetchPnpmDeps {
           inherit (finalAttrs) pname version src;
-          pnpm = final.pnpm_10;
-          fetcherVersion = 3;
+          pnpm = final.pnpm_11;
+          fetcherVersion = 4;
           hash = "";
         };
       });
