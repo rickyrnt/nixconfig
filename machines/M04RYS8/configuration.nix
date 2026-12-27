@@ -2,6 +2,8 @@
   config,
   pkgs,
   inputs,
+  lib,
+  lit,
   ...
 }:
 {
@@ -57,7 +59,7 @@
   };
   systemd.user.services."wakelights" = {
     script = ''
-      lit w
+      ${lit}/bin/lit w
     '';
     serviceConfig = {
       Type = "oneshot";

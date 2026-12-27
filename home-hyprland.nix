@@ -6,16 +6,9 @@
   lib, 
   wallpaper-photo,
   monitor-name,
-  pyproject-nix,
+  lit,
   ... 
 }:
-let
-  python = pkgs.python3;
-  litproj = pyproject-nix.lib.project.loadPyproject { projectRoot = ./dotfiles/lights; };
-  lit = let
-    attrs = litproj.renderers.buildPythonPackage { inherit python; };    
-  in python.pkgs.buildPythonPackage attrs;
-in
 rec {
   imports = [
     inputs.mechabar.mechabar
