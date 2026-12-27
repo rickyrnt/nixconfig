@@ -166,6 +166,7 @@
   ];
   
   programs.appimage.enable = true;
+  programs.steam.protontricks.enable = true;
 
   programs.firefox.enable = true;
   services.mullvad-vpn.enable = true;
