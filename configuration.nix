@@ -15,21 +15,21 @@
 {
   nixpkgs.overlays = [
     (final: prev: {
-      equicord = prev.equicord.overrideAttrs (finalAttrs: prevAttrs: {
-        version = "2026-12-15";
-        src = final.fetchFromGitHub {
-          owner = "Equicord";
-          repo = "Equicord";
-          tag = finalAttrs.version;
-          hash = "sha256-dBSvk46GObPtsRsseoXfJOEOr6PFDPdy7Rs2tRpb7Pw=";
-        };
-        pnpmDeps = final.fetchPnpmDeps {
-          inherit (finalAttrs) pname version src;
-          pnpm = final.pnpm_11;
-          fetcherVersion = 4;
-          hash = "";
-        };
-      });
+      # equicord = prev.equicord.overrideAttrs (finalAttrs: prevAttrs: {
+      #   version = "2026-12-15";
+      #   src = final.fetchFromGitHub {
+      #     owner = "Equicord";
+      #     repo = "Equicord";
+      #     tag = finalAttrs.version;
+      #     hash = "sha256-dBSvk46GObPtsRsseoXfJOEOr6PFDPdy7Rs2tRpb7Pw=";
+      #   };
+      #   pnpmDeps = final.fetchPnpmDeps {
+      #     inherit (finalAttrs) pname version src;
+      #     pnpm = final.pnpm_11;
+      #     fetcherVersion = 4;
+      #     hash = "";
+      #   };
+      # });
       vscode = prev.vscode.overrideAttrs (finalAttrs: prevAttrs: {
         postPatch = final.lib.optionalString final.stdenv.hostPlatform.isLinux (
           # disable update checks
