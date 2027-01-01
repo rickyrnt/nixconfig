@@ -335,7 +335,7 @@ rec {
         (simpleBind "SUPER + ALT + G" "firefox --new-window https://online-go.com")
         (simpleBind "SUPER + ALT + O" "code ~/nixos")
         (simpleBind "SUPER + ALT + O" "firefox --new-window https://search.nixos.org/options")
-        (simpleBind "Alt_L + F + I + S + H" "${alt-fish}/bin/fish.py")
+        # (simpleBind "Alt_L + F + I + S + H" "${alt-fish}/bin/fish.py")
 
         (simpleBind "SUPER + ESCAPE" rebar)
         (dspBind "SUPER + S" (windowArgs "float" "{action ='toggle'}"))
@@ -463,6 +463,11 @@ rec {
         {match = {workspace="n[e:gaming]";fullscreen=1;}; rounding = 0; border_size = 0; no_shadow = true;}
       ];
       
+      device = [
+        {name = "steelseries-steelseries-klc"; enabled = false;}
+        {name = "at-translated-set-2-keyboard"; enabled = false;}
+      ];
+      
       # animations
       curve = [
         (mkCurve "easeOutQuint" (bezierRule [0.23 1] [0.32 1]))
@@ -515,6 +520,10 @@ rec {
         ];
       };
     };
+    extraConfig = ''
+      hl.unbind("ALT+ALT_L")
+      hl.unbind("ALT+ALT_R")
+    '';
   };
 
   programs.waybar.mechabar = {

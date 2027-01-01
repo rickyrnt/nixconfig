@@ -31,7 +31,7 @@
     enable = true;
     keyboards = {
       default = {
-        ids = [ "*" ];
+        ids = [ "3434:0430:6c2d67f6" "3434:0430:c6f6e96f" ];
         settings.main = {
           home = "play";
           pageup = "nextsong";
@@ -77,10 +77,12 @@
   networking.firewall.allowedTCPPorts = [
     27015
     27016
+    38281
   ];
   networking.firewall.allowedUDPPorts = [
     27015
     27016
+    38281
   ];
 
   programs.wireshark.enable = true;

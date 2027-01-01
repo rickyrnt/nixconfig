@@ -56,6 +56,7 @@ rec {
     bitwarden-desktop
     
     steam-run
+    archipelago
     zoom-us
     calibre
     graphviz
@@ -481,7 +482,7 @@ rec {
   programs.rofi = {
     enable = true;
     settings = {
-      location = "top";
+      location = 2;
       terminal = "${pkgs.kitty}/bin/kitty";
     };
     theme = "purple";
